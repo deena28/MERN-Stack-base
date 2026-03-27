@@ -1,0 +1,24 @@
+{
+  "name": "rabbitmq-queues",
+  "version": "1.0.0",
+  "description": "Mini-Project: Queue management with RabbitMQ for background tasks",
+  "scripts": {
+    "build": "tsc",
+    "start:api": "node dist/server.js",
+    "start:worker": "node dist/worker.js",
+    "dev:api": "ts-node src/server.ts",
+    "dev:worker": "ts-node src/worker.ts"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.3",
+    "express": "^4.18.2",
+    "mongoose": "^8.1.0"
+  },
+  "devDependencies": {
+    "@types/amqplib": "^0.10.4",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}

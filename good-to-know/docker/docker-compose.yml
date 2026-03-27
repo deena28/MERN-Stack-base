@@ -1,0 +1,37 @@
+services:
+  # MongoDB
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  # MERN Application
+  app:
+    build:
+      context: ../../module-4-mern-integration
+      dockerfile: ../../good-to-know/docker/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - MONGODB_URI=mongodb://mongo:27017/mern-notes
+      - REDIS_HOST=redis
+      - JWT_SECRET=your-production-secret-here
+    depends_on:
+      - mongo
+      - redis
+
+volumes:
+  mongo-data:
